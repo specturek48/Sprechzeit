@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Everyday conversations",
+    "source": "German · macOS Anna",
+    "rows": [
+      {
+        "de": "Könnten wir uns am Freitag etwas früher treffen?",
+        "en": "Could we meet a little earlier on Friday?",
+        "cue": "Hold the ü in früher.",
+        "clip": null
+      },
+      {
+        "de": "Ich habe den letzten Bus verpasst und bin zu Fuß nach Hause gegangen.",
+        "en": "I missed the last bus and walked home.",
+        "cue": "Keep zu Fuß together.",
+        "clip": null
+      },
+      {
+        "de": "Wenn du die Getränke mitbringst, kümmere ich mich um das Essen.",
+        "en": "If you bring the drinks, I’ll take care of the food.",
+        "cue": "Take a breath at the comma.",
+        "clip": null
+      },
+      {
+        "de": "Obwohl der Zug Verspätung hatte, war ich rechtzeitig beim Arzt.",
+        "en": "Although the train was delayed, I made it to the doctor on time.",
+        "cue": "Practise the cluster at the end of Arzt.",
+        "clip": null
+      }
+    ]
+  },
+  {
+    "name": "Presenting an opinion",
+    "source": "German · macOS Anna",
+    "rows": [
+      {
+        "de": "In meinem Vortrag geht es um die Frage, wie wir im Alltag weniger Müll produzieren können.",
+        "en": "My talk is about reducing everyday waste.",
+        "cue": "Pause before wie.",
+        "clip": null
+      },
+      {
+        "de": "Bei uns im Viertel gibt es seit Kurzem ein Geschäft, in dem man Lebensmittel ohne Verpackung kaufen kann.",
+        "en": "Our neighbourhood recently got a shop selling unpackaged groceries.",
+        "cue": "Try Lebensmittel ohne Verpackung as one unit.",
+        "clip": null
+      },
+      {
+        "de": "Einerseits spare ich dadurch Geld, andererseits muss ich meine Einkäufe besser planen.",
+        "en": "On one hand I save money, on the other I have to plan my shopping better.",
+        "cue": "Mirror the two halves in your rhythm.",
+        "clip": null
+      },
+      {
+        "de": "Zum Schluss möchte ich noch einmal erklären, warum mir dieses Thema persönlich so wichtig ist.",
+        "en": "To conclude I’d like to explain again why this matters to me.",
+        "cue": "Stress persönlich and wichtig.",
+        "clip": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Sprechzeit · B1 Sprechen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f5f4ed;
+      color: #153e34;
+      font:
+        16px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      max-width: 1010px;
+      padding: 0 24px;
+      margin: auto;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 21px 0;
+      border-bottom: 1px solid #d5dad1;
+    }
+    a {
+      color: inherit;
+    }
+    header b {
+      font: bold 27px Georgia;
+    }
+    header i {
+      color: #df613f;
+    }
+    h1,
+    h2 {
+      font: normal 36px/1.16 Georgia;
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 26px;
+    }
+    small,
+    .hint,
+    summary {
+      font-size: 14px;
+      color: #516960;
+    }
+    select,
+    button,
+    textarea,
+    input,
+    .upload {
+      color: inherit;
+      font: inherit;
+      border: 1px solid #bfcec3;
+      background: #fffef9;
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 100%;
+    }
+    button,
+    .upload,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button,
+    .upload {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    button:hover,
+    .upload:hover {
+      border-color: #416f5a;
+    }
+    button:disabled,
+    select:disabled,
+    .disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    label select,
+    label input {
+      margin-top: 5px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 15px;
+      margin: 18px 0;
+    }
+    section,
+    details {
+      background: #fffef9;
+      border: 1px solid #dce1d7;
+      padding: 22px;
+      border-radius: 20px;
+      margin: 14px 0;
+    }
+    article {
+      background: #103e34;
+      color: #fffef9;
+      border-radius: 23px;
+      padding: 24px 28px;
+      margin: 16px 0;
+    }
+    article small {
+      color: #bfdccd;
+    }
+    article button,
+    article .upload {
+      background: transparent;
+      color: inherit;
+      border-color: #78998c;
+    }
+    article h2 {
+      font-size: 30px;
+    }
+    article ol {
+      padding-left: 22px;
+      line-height: 1.75;
+    }
+    article li::marker {
+      color: #c4f28e;
+    }
+    #mic,
+    .green {
+      border: 0;
+      border-radius: 30px;
+      padding: 14px 24px;
+      background: #c4f28e;
+      color: #103e34;
+    }
+    #mic.live {
+      background: #ff9979;
+    }
+    #clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+    }
+    #msg {
+      display: block;
+      margin-top: 12px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    audio {
+      display: block;
+      width: 100%;
+      height: 38px;
+      margin: 10px 0;
+    }
+    #parts > div,
+    .line {
+      border-top: 1px solid #d7dfd7;
+      padding: 15px 0;
+    }
+    #score {
+      font: 42px Georgia;
+    }
+    blockquote {
+      margin: 8px 0;
+      padding: 8px 14px;
+      background: #ebf4e3;
+      border-radius: 10px;
+    }
+    #grade {
+      background: #123f35;
+      color: white;
+    }
+    #guide {
+      white-space: pre-line;
+    }
+    #logs button {
+      width: 100%;
+      text-align: left;
+      margin-top: 9px;
+    }
+    #report {
+      overflow-wrap: anywhere;
+    }
+    footer {
+      margin: 22px 0 42px;
+    }
+    .error {
+      color: #ffbfa2;
+    }
+    #signal {
+      accent-color: #c4f28e;
+      width: 90px;
+    }
+    #prompt {
+      font: 24px/1.4 Georgia;
+    }
+    #actions {
+      justify-content: flex-start;
+    }
+    #guide p {
+      margin: 5px 0;
+    }
+    #taskInfo {
+      margin: 8px 0;
+    }
+    #theme {
+      width: 100%;
+    }
+    @media (max-width: 620px) {
+      main {
+        padding: 0 13px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      article,
+      section {
+        padding: 16px;
+      }
+      article h2 {
+        font-size: 24px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b><i>ıılıı</i> Sprechzeit</b><a href="/">← Shadowing</a>
+    </header>
+    <div class="row">
+      <h1>B1 · Sprechen</h1>
+      <small>● Local practice · unofficial estimate</small>
+    </div>
+    <div class="grid">
+      <label
+        >Exam<select id="provider">
+          <option value="goethe">Goethe-Zertifikat B1</option>
+          <option value="osd">ÖSD Zertifikat B1 (ZB1)</option>
+          <option value="telc">telc Deutsch B1</option>
+        </select></label
+      ><label>Speaking task<select id="task"></select></label>
+    </div>
+    <label>Practice topic<select id="theme"></select></label
+    ><label id="other" hidden
+      >Your topic<input
+        id="custom"
+        maxlength="250"
+        placeholder="Wohnen auf dem Land oder in der Stadt?"
+    /></label>
+    <article>
+      <div class="row">
+        <small id="meta"></small><span id="clock">00:00</span>
+      </div>
+      <h2 id="title" lang="de"></h2>
+      <div id="guide" lang="de"></div>
+      <p id="prompt" lang="de"></p>
+      <div class="row" id="actions">
+        <button id="speak">▶ Partner</button><button id="mic">● Record</button
+        ><label class="upload" id="filelabel"
+          >Import audio<input
+            type="file"
+            id="file"
+            accept="audio/*,.m4a,.webm"
+            hidden /></label
+        ><meter id="signal" min="0" max="1" value="0" hidden></meter>
+      </div>
+      <small id="msg" role="status"></small>
+    </article>
+    <section id="review" hidden>
+      <div class="row">
+        <h2>Review your German</h2>
+        <button id="reset">Start over</button>
+      </div>
+      <p class="hint">
+        Correct transcription mistakes only. Leave your own grammar as spoken.
+        Only your answers count.
+      </p>
+      <div id="parts"></div>
+      <div class="row">
+        <button id="grade">Rate my speaking →</button
+        ><small id="eligibility"></small>
+      </div>
+      <p id="gradeInfo" role="status"></p>
+    </section>
+    <section id="report" hidden></section>
+    <details>
+      <summary>My last 20 ratings · this browser</summary>
+      <div id="logs"></div>
+      <p class="hint">
+        Only text and scores are kept. Audio is released when you leave or
+        restart.
+      </p>
+      <button id="clear">Clear rating history</button>
+    </details>
+    <details>
+      <summary>What the scores mean</summary>
+      <p>
+        Goethe and ÖSD ZB1 share a format. Planning is worth 28 points and the
+        presentation 40. Follow-up discussion and pronunciation across the
+        module are worth 16 each. This tool scores individual tasks only.
+      </p>
+      <p>
+        telc uses a discussion instead of a solo talk. Each discussion or
+        planning task is worth 30. The transcript estimate covers 24. A listener
+        can add up to 6 for pronunciation and intonation after hearing the
+        recording.
+      </p>
+      <p>
+        Local AI may miss errors or misjudge a reply. Speaking pace and long
+        pauses are estimates from audio, not pass thresholds. A scripted partner
+        cannot test every conversation skill. No certificate, pass prediction or
+        overall CEFR level is issued.
+      </p>
+      <a
+        href="https://bfu.goethe.de/b1_mod/sprechen.php"
+        target="_blank"
+        rel="noreferrer"
+        >Goethe model test</a
+      >
+      ·
+      <a
+        href="https://osd.at/portfolio-item/osd-zertifikat-b1-zb1/"
+        target="_blank"
+        rel="noreferrer"
+        >ÖSD ZB1</a
+      >
+      ·
+      <a
+        href="https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/"
+        target="_blank"
+        rel="noreferrer"
+        >telc B1 model test, pp. 34–35</a
+      >
+    </details>
+    <footer class="hint">
+      Whisper transcribes locally. Gemma 3 evaluates the transcript. No
+      recordings are uploaded to an external service.
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const topics = {
+      talk: [
+        "Sollten Kinder ein eigenes Smartphone haben?",
+        "Mit dem Fahrrad oder mit dem Auto zur Arbeit?",
+        "Filme im Kino oder zu Hause?",
+        "Sollte man im Ausland studieren?",
+        "Eigenes Thema",
+      ],
+      plan: [
+        "Einen Kinoabend mit dem Deutschkurs planen",
+        "Eine Abschiedsfeier organisieren",
+        "Einen Tagesausflug planen",
+      ],
+      discuss: ["Arbeiten im Homeoffice", "Einkaufen im Internet"],
+    };
+    const prompts = [
+      [
+        "Wir wollen mit dem Deutschkurs ins Kino gehen. Welchen Film schlägst du vor und warum?",
+        "Ich habe erst ab sieben Uhr Zeit. Wann und wo treffen wir uns?",
+        "Wir könnten Sara mitnehmen. Wen möchtest du noch einladen?",
+        "Ich kann die Karten nicht online kaufen. Wie lösen wir das?",
+        "Sollen wir danach noch etwas essen? Was haben wir jetzt vereinbart?",
+      ],
+      [
+        "Unser Kurs endet bald. Wo und wann könnten wir feiern?",
+        "Ein Restaurant ist mir zu teuer. Welche Alternative hast du?",
+        "Wer bringt etwas zu essen und zu trinken mit?",
+        "Ich kann die Musik organisieren. Was übernimmst du?",
+        "Wie laden wir alle ein? Fassen wir unseren Plan kurz zusammen.",
+      ],
+      [
+        "Wohin wollen wir am Wochenende fahren?",
+        "Ich würde lieber mit dem Zug fahren. Wie siehst du das?",
+        "Ich kann am Sonntag nicht. Wann treffen wir uns?",
+        "Was nehmen wir mit und wie viel kostet das alles?",
+        "Was soll ich organisieren? Wiederholen wir kurz unseren Plan.",
+      ],
+      [
+        "Was meint die Person in deinem Text?",
+        "Ich arbeite lieber im Büro, weil mir zu Hause die Kollegen fehlen. Wie ist das bei dir?",
+        "Was ist für Familien besser? Warum?",
+        "Was möchtest du über meine Erfahrungen wissen?",
+      ],
+      [
+        "Erzähl mir bitte, was du gelesen hast.",
+        "Ich kaufe lieber im Geschäft ein, weil ich dort alles ausprobieren kann. Was meinst du?",
+        "Hast du schon einmal schlechte Erfahrungen gemacht?",
+        "Welche Frage hast du an mich?",
+      ],
+    ];
+    const sources = [
+      "Lea arbeitet zweimal pro Woche zu Hause. Sie spart sich den langen Arbeitsweg und kann in Ruhe schreiben. Für gemeinsame Projekte trifft sie ihr Team lieber im Büro.",
+      "Nico bestellt seine Kleidung im Internet, weil er auf dem Land wohnt. Er findet die Auswahl gut, aber manchmal muss er mehrere Pakete zurückschicken.",
+    ];
+    const slides = [
+      "Thema und Aufbau vorstellen",
+      "Von eigenen Erfahrungen erzählen",
+      "Ein Beispiel aus dem Heimatland geben",
+      "Vor- und Nachteile erklären und die eigene Meinung begründen",
+      "Abschließen und sich bedanken",
+    ];
+    let turns = [],
+      busy = false,
+      rec,
+      ctx,
+      stream,
+      player,
+      timer,
+      oldURL;
+    const task = () => $("task").value,
+      telc = () => $("provider").value === "telc",
+      idx = () => $("theme").selectedIndex;
+    const topic = () =>
+      task() === "talk" && idx() === 4
+        ? $("custom").value.trim()
+        : $("theme").value;
+    function lines() {
+      return task() === "talk"
+        ? [""]
+        : prompts[idx() + (task() === "discuss" ? 3 : 0)];
+    }
+    function options(id, values) {
+      $(id).replaceChildren(
+        ...values.map((x) =>
+          typeof x === "string" ? new Option(x, x) : new Option(x[1], x[0]),
+        ),
+      );
+    }
+    function exams() {
+      options(
+        "task",
+        telc()
+          ? [
+              ["plan", "Teil 3 · Gemeinsam etwas planen"],
+              ["discuss", "Teil 2 · Über ein Thema sprechen"],
+            ]
+          : [
+              ["talk", "Teil 2 · Präsentation"],
+              ["plan", "Teil 1 · Gemeinsam etwas planen"],
+            ],
+      );
+      themes();
+    }
+    function themes() {
+      options("theme", topics[task()]);
+      render();
+    }
+    function el(tag, str, cl) {
+      let node = document.createElement(tag);
+      node.textContent = str;
+      if (cl) node.className = cl;
+      return node;
+    }
+    function say(s, error = false) {
+      $("msg").textContent = s;
+      $("msg").className = error ? "error" : "";
+    }
+    function lock(on) {
+      busy = on;
+      for (let e of document.querySelectorAll("button,textarea,select,input"))
+        e.disabled = on;
+      $("filelabel").classList.toggle("disabled", on);
+      for (let id of ["provider", "task", "theme", "custom"])
+        $(id).disabled = on || turns.length > 0;
+    }
+    function render() {
+      stopAudio();
+      let talk = task() === "talk",
+        n = turns.length,
+        last = n === lines().length;
+      $("other").hidden = !(talk && idx() === 4);
+      $("title").textContent = topic() || "Mein Thema";
+      $("meta").textContent =
+        (telc() ? "About 6 min as a pair" : "About 3 min") +
+        " · " +
+        (talk
+          ? "5 slides"
+          : last
+            ? "All turns recorded"
+            : "Partner turn " + (n + 1) + " of " + lines().length);
+      $("guide").replaceChildren();
+      if (talk) {
+        let ol = el("ol", "");
+        slides.forEach((s) => ol.append(el("li", s)));
+        $("guide").append(ol);
+      } else
+        $("guide").textContent =
+          task() === "discuss"
+            ? sources[idx()]
+            : "Macht Vorschläge, reagiert aufeinander und einigt euch.";
+      $("prompt").textContent = lines()[n] || "";
+      $("speak").hidden = talk || last;
+      $("actions").hidden = last;
+      $("actions").style.display = last ? "none" : "flex";
+      $("review").hidden = !n;
+      $("clock").textContent = "00:00";
+      say(
+        last
+          ? "Review the transcript, then rate your attempt."
+          : talk
+            ? "Record your full presentation. Pauses are fine. Press Stop when finished."
+            : "Use the scripted partner or read the prompt. Record only your own reply, then continue.",
+      );
+      $("parts").replaceChildren();
+      turns.forEach((t, i) => {
+        let div = el("div", ""),
+          h = el("div", "", "row"),
+          retry = el("button", "Redo from here");
+        h.append(el("b", t.partner || "Presentation"), retry);
+        div.append(h);
+        retry.onclick = () => {
+          if (i < n - 1 && !confirm("Also remove all later turns?")) return;
+          turns.splice(i).forEach((t) => URL.revokeObjectURL(t.url));
+          invalidate();
+          render();
+        };
+        let a = el("audio", "");
+        a.controls = true;
+        a.src = t.url;
+        let edit = el("textarea", "");
+        edit.value = t.text;
+        edit.lang = "de";
+        edit.setAttribute("aria-label", "Transcript " + (i + 1));
+        edit.oninput = () => {
+          t.text = edit.value;
+          invalidate();
+        };
+        div.append(
+          a,
+          edit,
+          el(
+            "small",
+            t.seconds + " s · " + t.pauses + " internal pauses of 2s or more",
+          ),
+        );
+        $("parts").append(div);
+      });
+      $("eligibility").textContent = talk
+        ? "Presentation only"
+        : "Minimum 2 replies · finish all prompts for better feedback";
+      lock(false);
+    }
+    function invalidate() {
+      $("report").hidden = true;
+      $("gradeInfo").textContent = "";
+    }
+    async function api(path, d) {
+      let r = await fetch("/" + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(d),
+      });
+      if (r.status === 413)
+        throw Error("Use an audio file smaller than 16 MB.");
+      if (!r.ok) throw Error((await r.json()).error);
+      return path === "voice" ? r.arrayBuffer() : r.json();
+    }
+    function stopAudio() {
+      if (player) {
+        player.stop();
+        player = null;
+      }
+      document.querySelectorAll("audio").forEach((a) => a.pause());
+    }
+    async function context() {
+      ctx ??= new AudioContext();
+      await ctx.resume();
+    }
+    $("speak").onclick = async () => {
+      stopAudio();
+      lock(true);
+      try {
+        await context();
+        let x = new Int16Array(
+            await api("voice", { target: lines()[turns.length], speed: 155 }),
+          ),
+          buf = ctx.createBuffer(1, x.length, 16000);
+        buf.copyToChannel(
+          Float32Array.from(x, (i) => i / 32768),
+          0,
+        );
+        player = ctx.createBufferSource();
+        player.buffer = buf;
+        player.connect(ctx.destination);
+        player.start();
+      } catch (e) {
+        say(e.message, true);
+      } finally {
+        lock(false);
+      }
+    };
+    async function submit(file) {
+      lock(true);
+      say("Transcribing locally…");
+      try {
+        if (!topic()) throw Error("Enter your topic first.");
+        if (file.size > 16500000)
+          throw Error("Use a smaller file, up to 16 MB.");
+        let reader = new FileReader(),
+          audio = await new Promise((ok, no) => {
+            reader.onload = () => ok(reader.result.split(",")[1]);
+            reader.onerror = no;
+            reader.readAsDataURL(file);
+          });
+        let t = await api("transcribe", { audio });
+        turns.push({
+          ...t,
+          url: URL.createObjectURL(file),
+          partner: lines()[turns.length],
+        });
+        invalidate();
+        render();
+      } catch (e) {
+        say(e.message + " You can record again.", true);
+      } finally {
+        lock(false);
+      }
+    }
+    $("file").onchange = (e) => {
+      let f = e.target.files[0];
+      e.target.value = "";
+      if (f) {
+        stopAudio();
+        submit(f);
+      }
+    };
+    function release() {
+      clearInterval(timer);
+      stream?.getTracks().forEach((t) => t.stop());
+      $("mic").classList.remove("live");
+      $("mic").textContent = "● Record";
+      $("signal").hidden = true;
+    }
+    $("mic").onclick = async () => {
+      if (rec?.state === "recording") {
+        rec.stop();
+        release();
+        lock(true);
+        return;
+      }
+      if (!topic()) return say("Enter your topic first.", true);
+      stopAudio();
+      lock(true);
+      try {
+        await context();
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        let an = ctx.createAnalyser();
+        ctx.createMediaStreamSource(stream).connect(an);
+        rec = new MediaRecorder(stream);
+        let data = [];
+        rec.ondataavailable = (e) => data.push(e.data);
+        rec.onstop = () => {
+          release();
+          submit(new Blob(data, { type: rec.mimeType }));
+        };
+        rec.start();
+        let start = performance.now();
+        $("mic").disabled = false;
+        $("mic").classList.add("live");
+        $("mic").textContent = "■ Stop & transcribe";
+        $("signal").hidden = false;
+        say("Recording only you · manual stop · 6 min 30 s maximum");
+        timer = setInterval(() => {
+          let s = Math.floor((performance.now() - start) / 1000);
+          $("clock").textContent =
+            String(Math.floor(s / 60)).padStart(2, "0") +
+            ":" +
+            String(s % 60).padStart(2, "0");
+          let x = new Float32Array(512);
+          an.getFloatTimeDomainData(x);
+          $("signal").value = Math.max(...x.map(Math.abs)) * 4;
+          if (s >= 390) $("mic").click();
+        }, 120);
+      } catch {
+        release();
+        lock(false);
+        say("Allow microphone access or import an audio recording.", true);
+      }
+    };
+    $("reset").onclick = () => {
+      if (confirm("Start over? This releases the current audio.")) {
+        turns.splice(0).forEach((t) => URL.revokeObjectURL(t.url));
+        invalidate();
+        render();
+      }
+    };
+    function history() {
+      try {
+        return JSON.parse(localStorage.b1ratings || "[]");
+      } catch {
+        return [];
+      }
+    }
+    function draw(h, archive = false) {
+      let r = h.result,
+        box = $("report");
+      box.replaceChildren();
+      box.hidden = false;
+      box.append(el("small", h.name + " · " + h.date), el("h2", h.topic));
+      let score = el("div", r.score + " / " + r.maximum);
+      score.id = "score";
+      box.append(
+        score,
+        el(
+          "small",
+          "Task estimate · transcript only · " +
+            h.words +
+            " words · about " +
+            h.pace +
+            " words/min including pauses",
+        ),
+      );
+      if (h.incomplete)
+        box.append(
+          el("p", "Partial dialogue. Remaining prompts were not attempted."),
+        );
+      for (let x of r.rows) {
+        let row = el("div", "", "line"),
+          head = el("div", "", "row");
+        head.append(
+          el("b", x.name),
+          el("b", x.band + " · " + x.score + " / " + x.maximum),
+        );
+        row.append(head, el("p", x.why));
+        if (x.quote) row.append(el("blockquote", "„" + x.quote + "“"));
+        box.append(row);
+      }
+      box.append(
+        el("h2", "Next attempt"),
+        el("p", r.next),
+        el("blockquote", r.example),
+      );
+      if (h.telc) {
+        let label = el(
+            "label",
+            "Optional listener rating · pronunciation and intonation",
+          ),
+          select = el("select", "");
+        for (let [v, s] of [
+          ["", "Leave unassessed"],
+          ["6", "A · Clear throughout"],
+          ["4", "B · Occasionally difficult"],
+          ["2", "C · Often hard to understand"],
+          ["0", "D · Almost impossible to follow"],
+        ])
+          select.add(new Option(s, v));
+        label.append(select);
+        box.append(label);
+        select.onchange = () =>
+          (score.textContent =
+            select.value === ""
+              ? r.score + " / 24"
+              : r.score + Number(select.value) + " / 30 with listener rating");
+      }
+      box.append(
+        el(
+          "p",
+          "Check the rationale against your recording. Recognition and model errors can affect this estimate. No overall pass result.",
+          "hint",
+        ),
+      );
+      if (archive)
+        for (let t of h.turns) box.append(el("b", t.partner), el("p", t.text));
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+    $("grade").onclick = async () => {
+      stopAudio();
+      lock(true);
+      $("gradeInfo").textContent = "Grading on this Mac…";
+      try {
+        let data = {
+          provider: $("provider").value,
+          task: task(),
+          topic: topic() + (task() === "discuss" ? " · " + sources[idx()] : ""),
+          turns: turns.map(({ text, partner }) => ({ text, partner })),
+        };
+        let result = await api("rate", data),
+          words = turns.reduce(
+            (n, t) => n + t.text.trim().split(/\s+/).length,
+            0,
+          );
+        let h = {
+          result,
+          turns: data.turns,
+          words,
+          pace: Math.round(
+            (60 * words) / turns.reduce((n, t) => n + t.seconds, 0),
+          ),
+          topic: topic(),
+          date: new Date().toLocaleString(),
+          telc: telc(),
+          name:
+            $("provider").selectedOptions[0].text +
+            " · " +
+            $("task").selectedOptions[0].text,
+          incomplete: turns.length < lines().length,
+        };
+        draw(h);
+        $("gradeInfo").textContent = "Practice estimate saved in this browser.";
+        try {
+          localStorage.b1ratings = JSON.stringify(
+            [h, ...history()].slice(0, 20),
+          );
+          logs();
+        } catch {
+          $("gradeInfo").textContent = "History storage unavailable.";
+        }
+      } catch (e) {
+        $("gradeInfo").textContent = e.message;
+      } finally {
+        lock(false);
+      }
+    };
+    function logs() {
+      $("logs").replaceChildren();
+      for (let h of history()) {
+        let btn = el(
+          "button",
+          h.date +
+            " · " +
+            h.topic +
+            " · " +
+            h.result.score +
+            "/" +
+            h.result.maximum,
+        );
+        btn.onclick = () => draw(h, true);
+        $("logs").append(btn);
+      }
+    }
+    $("clear").onclick = () => {
+      if (confirm("Delete all saved exam ratings from this browser?")) {
+        localStorage.removeItem("b1ratings");
+        logs();
+        invalidate();
+      }
+    };
+    $("provider").onchange = exams;
+    $("task").onchange = themes;
+    $("theme").onchange = render;
+    $("custom").oninput = () => ($("title").textContent = topic());
+    window.addEventListener("beforeunload", (e) => {
+      if (
+        busy ||
+        (turns.length && !$("gradeInfo").textContent.includes("saved"))
+      ) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+    exams();
+    logs();
+  </script>
+</html>

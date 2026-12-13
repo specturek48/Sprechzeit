@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/server.py
+!/rater.py
+!/progress.py
+!/index.html
+!/sprechen.html
+!/course.json
+!/test_rater.py
+!/requirements.txt
+!/setup.sh

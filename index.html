@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Sprechzeit · German studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5ee;
+      color: #153e34;
+      font:
+        16px -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    }
+    main,
+    header {
+      width: min(980px, 92%);
+      margin: auto;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      height: 92px;
+      border-bottom: 1px solid #d5dad1;
+    }
+    b.logo {
+      font: bold 29px Georgia;
+      letter-spacing: -1px;
+    }
+    .logo i {
+      color: #e35c3e;
+    }
+    .small,
+    small {
+      font-size: 13px;
+      color: #577066;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1px solid #cbd4ca;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+    }
+    button,
+    select {
+      font-weight: 550;
+      font-size: 14px;
+    }
+    button:hover,
+    select:hover {
+      background: #dfeadf;
+    }
+    button:disabled,
+    select:disabled {
+      opacity: 0.47;
+      cursor: default;
+    }
+    nav {
+      margin: 32px 0 16px;
+    }
+    article {
+      background: #103e34;
+      color: #fbfbef;
+      border-radius: 26px;
+      padding: 30px 36px;
+      text-align: center;
+    }
+    article button,
+    article select {
+      border-color: #ffffff40;
+    }
+    article button:hover,
+    article select:hover {
+      background: #ffffff16;
+    }
+    article small {
+      color: #b4d7c8;
+    }
+    option {
+      color: #143e34;
+    }
+    .cap {
+      font:
+        600 11px -apple-system,
+        sans-serif;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font: normal clamp(33px, 4.4vw, 51px)/1.18 Georgia;
+      letter-spacing: -1px;
+      margin: 40px 0 13px;
+      overflow-wrap: anywhere;
+    }
+    #meaning {
+      color: #c6ddd1;
+      margin: 0 0 28px;
+    }
+    canvas {
+      width: 100%;
+      height: 78px;
+      display: block;
+      margin: 10px auto;
+    }
+    .center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .primary,
+    .primary:hover {
+      color: #123c32;
+      background: #c4f28e;
+      border: 0;
+      padding: 16px 27px;
+      border-radius: 32px;
+      font-size: 16px;
+    }
+    .primary.live {
+      background: #ff9677;
+    }
+    #status {
+      display: block;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+    section,
+    details {
+      margin-top: 16px;
+      border: 1px solid #d9dfd4;
+      border-radius: 20px;
+      padding: 22px 26px;
+      background: #fffef9;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    p {
+      line-height: 1.55;
+    }
+    input {
+      width: 100%;
+      cursor: text;
+      margin: 15px 0;
+    }
+    #heard {
+      font: 28px Georgia;
+      overflow-wrap: anywhere;
+    }
+    mark {
+      background: #ffe0cc;
+      color: #973914;
+      border-radius: 6px;
+      padding: 1px 3px;
+    }
+    .ipa {
+      font: 21px/1.6 Arial;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      margin: 22px 0 44px;
+    }
+    #recent > div {
+      border-top: 1px solid #ddd;
+      padding: 14px 0;
+      overflow-wrap: anywhere;
+    }
+    #recent {
+      margin-top: 20px;
+    }
+    #tip {
+      white-space: pre-wrap;
+    }
+    #coach {
+      background: #e8f4dc;
+    }
+    button:focus-visible {
+      outline: 3px solid #e57945;
+    }
+    #custom {
+      margin-bottom: 16px;
+    }
+    #lesson {
+      max-width: 100%;
+    }
+    #listen {
+      min-width: 118px;
+    }
+    #mic {
+      display: inline-block;
+      background: currentColor;
+      width: 11px;
+      height: 11px;
+      border-radius: 100%;
+      margin-right: 8px;
+    }
+    .live #mic {
+      border-radius: 2px;
+    }
+    @media (max-width: 600px) {
+      article,
+      section {
+        padding: 20px 14px;
+      }
+      header {
+        height: 72px;
+      }
+      nav {
+        margin-top: 16px;
+      }
+      button,
+      select {
+        padding: 10px;
+      }
+      h1 {
+        margin-top: 25px;
+      }
+      article .row {
+        justify-content: center;
+      }
+      #status {
+        min-height: 40px;
+      }
+    }
+    #parts button {
+      padding: 9px 11px;
+      font-size: 13px;
+      border-radius: 20px;
+    }
+    #parts button.active {
+      background: #153e34;
+      color: white;
+    }
+    #course {
+      padding: 18px 22px;
+    }
+    nav {
+      margin-top: 16px;
+    }
+    #src {
+      display: block;
+      color: #b4d7c8;
+      margin: 16px 0 0;
+    }
+    #counter {
+      letter-spacing: 1px;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    header {
+      height: 68px;
+    }
+    canvas {
+      height: 52px;
+    }
+    #kb.active,
+    #ab.active,
+    #strong.active,
+    #light.active {
+      background: #153e34;
+      color: white;
+    }
+    #kb,
+    #ab,
+    #strong,
+    #light {
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+    #target.long {
+      font-size: clamp(23px, 3vw, 32px);
+      line-height: 1.37;
+      letter-spacing: 0;
+      text-align: left;
+    }
+    #target.full {
+      font-size: clamp(19px, 2.4vw, 25px);
+      max-height: 32vh;
+      overflow: auto;
+      scroll-behavior: smooth;
+      padding-right: 6px;
+    }
+    #target span.on {
+      color: #c4f28e;
+    }
+    #target span.off {
+      color: #a7bdb6;
+    }
+    #meaning {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    #round {
+      margin-top: 12px;
+    }
+    #round button {
+      border-radius: 22px;
+      padding: 7px 13px;
+    }
+    #round .active {
+      color: #173d35;
+      background: #edf6d9;
+    }
+    #cue {
+      line-height: 1.4;
+    }
+    #shadow {
+      border-radius: 28px;
+      padding: 14px 20px;
+    }
+    #parts button {
+      font-size: 12px;
+    }
+    #range {
+      font-size: 12px;
+    }
+    article {
+      padding: 21px 28px;
+    }
+    #course {
+      margin-top: 10px;
+    }
+    #parts button[hidden],
+    #round[hidden] {
+      display: none;
+    }
+  </style>
+  <header>
+    <b class="logo"><i>ıılıı</i> Sprechzeit</b
+    ><a href="/sprechen" style="color: inherit; font-weight: 650"
+      >B1 · Speaking rater ↗</a
+    ><span class="small">● &nbsp; Local on this Mac</span>
+  </header>
+  <main>
+    <section id="course">
+      <div class="row">
+        <div>
+          <small class="cap">German · B1</small>
+          <div style="font: 28px Georgia; margin: 7px 0">Shadowing</div>
+        </div>
+        <div>
+          <small id="saved" role="status">Loading progress…</small><br /><small
+            id="score"
+          ></small
+          ><br /><progress
+            id="progress"
+            max="8"
+            value="0"
+            style="accent-color: #287754"
+          ></progress>
+        </div>
+      </div>
+      <div
+        id="parts"
+        style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px"
+      ></div>
+    </section>
+    <nav>
+      <select id="lesson" aria-label="Practice set"></select>
+      <div class="center">
+        <button id="write">＋ Custom text</button
+        ><button id="back" aria-label="Previous sentence">←</button
+        ><button id="next">Next →</button>
+      </div>
+    </nav>
+    <form hidden id="custom">
+      <input
+        id="line"
+        maxlength="200"
+        required
+        placeholder="Type a German sentence"
+        aria-label="German sentence"
+      /><button>Practise this sentence</button>
+    </form>
+    <article>
+      <div class="row">
+        <small class="cap" id="counter"></small
+        ><label
+          ><small>Finish &nbsp;</small
+          ><select id="delay">
+            <option value="0">Manually</option>
+            <option value="3">After 3s quiet</option>
+            <option value="5">After 5s quiet</option>
+            <option value="10">After 10s quiet</option>
+          </select></label
+        >
+      </div>
+      <div class="center" id="round" hidden></div>
+      <small id="src"></small>
+      <div id="scriptText">
+        <h1 lang="de" id="target"></h1>
+        <p id="meaning"></p>
+        <p
+          id="cue"
+          hidden
+          style="
+            margin: -8px auto 24px;
+            color: #c4f28e;
+            font-size: 15px;
+            max-width: 560px;
+          "
+        ></p>
+      </div>
+      <div class="center">
+        <button id="hideText">Hide text</button
+        ><button id="listen">▶ &nbsp; Listen</button
+        ><select id="speed" aria-label="Playback speed">
+          <option value="155">1×</option>
+          <option value="120">0.8×</option>
+          <option value="95">0.6×</option></select
+        ><select id="loops" aria-label="Repetitions">
+          <option value="1">Play once</option>
+          <option value="3">Repeat 3×</option>
+          <option value="5">Repeat 5×</option>
+        </select>
+      </div>
+      <canvas id="wave" width="1400" height="140"></canvas>
+      <div class="center">
+        <button class="primary" id="record">
+          <span id="mic"></span><span id="action">Record yourself</span></button
+        ><button id="shadow">Shadow with audio</button
+        ><button hidden id="replay">▶ My take</button>
+      </div>
+      <small id="status" role="status"></small>
+    </article>
+    <section hidden id="result">
+      <div class="row">
+        <b class="cap">What Whisper heard</b><small id="match"></small>
+      </div>
+      <p lang="de" id="heard"></p>
+      <div id="diff"></div>
+      <hr style="border: 0; border-top: 1px solid #ddd; margin: 22px 0" />
+      <div class="row">
+        <b>Sound comparison</b><button id="coach">Get a practice tip</button>
+      </div>
+      <p id="focus"></p>
+      <p id="tip"></p>
+      <small>German voice · estimated IPA</small>
+      <div class="ipa" id="ref"></div>
+      <small>Your recording · estimated IPA</small>
+      <div class="ipa" id="actual"></div>
+      <p class="small">
+        Both sound sequences are estimates. Accent, pace and noise can affect
+        them. Use differences as listening cues.
+      </p>
+    </section>
+    <details>
+      <summary id="history"></summary>
+      <div id="recent"></div>
+      <button id="clear">Clear history</button>
+    </details>
+    <footer class="small">
+      Audio stays on this Mac. Progress, preferences and the last 50 text
+      attempts are saved on this Mac. Recordings are not saved.<br /><br />Whisper
+      Turbo · macOS Anna · Optional German IPA by q1805 (HuBERT v2, CC BY-NC
+      4.0)
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      sets = [];
+    let course = [],
+      base = sets.length,
+      current = null,
+      done = new Set(),
+      ready = false,
+      queue = Promise.resolve(),
+      version = 0;
+    async function persist(body) {
+      let res = await fetch("/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        keepalive: body.action === "save",
+      });
+      if (!res.ok) throw Error("Save failed");
+      return res.json();
+    }
+    function restore(data) {
+      done = new Set(data.done);
+      logs = data.logs;
+      historyView();
+      updateCourse();
+      $("saved").textContent = "✓ Saved on this Mac";
+    }
+    function remember() {
+      if (!ready) return;
+      let token = ++version,
+        body = {
+          action: "save",
+          speed: $("speed").value,
+          loops: $("loops").value,
+          delay: $("delay").value,
+        };
+      if (current) body.last = [current.i, pos];
+      $("saved").textContent = "Saving…";
+      queue = queue
+        .then(() => persist(body))
+        .then(() => {
+          if (token === version) $("saved").textContent = "✓ Saved on this Mac";
+        })
+        .catch(() => {
+          $("saved").textContent = "Save failed · check Sprechzeit";
+        });
+    }
+    for (let id of ["speed", "loops", "delay"])
+      $(id).addEventListener("change", remember);
+    function updateCourse() {
+      $("progress").max = course.reduce((n, g) => n + g.rows.length, 0) || 1;
+      $("score").textContent =
+        done.size + " / " + $("progress").max + " practised";
+      $("progress").value = done.size;
+      Array.from($("parts").children).forEach((el, i) => {
+        el.className = current && i === current.i ? "active" : "";
+        el.textContent =
+          course[i].name +
+          "  " +
+          course[i].rows.filter((_, k) => done.has(i + "-" + k)).length +
+          "/" +
+          course[i].rows.length;
+      });
+    }
+    $("hideText").onclick = () => {
+      $("scriptText").hidden = !$("scriptText").hidden;
+      $("hideText").textContent = $("scriptText").hidden
+        ? "Show text"
+        : "Hide text";
+    };
+    function jump(i, k = 0) {
+      $("lesson").selectedIndex = base + i;
+      pos = k;
+      show();
+    }
+    let pos = 0,
+      ctx,
+      source,
+      rec,
+      stream,
+      an,
+      frame,
+      take,
+      last,
+      logs = [],
+      busy = false;
+    const text = () => $("target").textContent,
+      msg = (s) => ($("status").textContent = s),
+      group = () => sets[$("lesson").selectedIndex];
+    function idle() {
+      msg(
+        (current?.seconds ? "Use headphones for Shadow with audio. " : "") +
+          (+$("delay").value
+            ? "Recording ends after speech and " +
+              $("delay").value +
+              " seconds of quiet."
+            : "Press Stop when you’re finished. Up to 3 minutes per take."),
+      );
+    }
+    function disable(on, record = false) {
+      busy = on;
+      document
+        .querySelectorAll("button,select,input")
+        .forEach((e) => (e.disabled = on));
+      if (record) $("record").disabled = false;
+    }
+    function show(custom) {
+      let i = $("lesson").selectedIndex - base;
+      current = !custom && course[i] ? { i, ...course[i].rows[pos] } : null;
+      if (current) remember();
+      $("src").textContent = current
+        ? (current.clip ? "Original audio · " : "") + course[i].source
+        : "";
+      $("src").hidden = !current;
+      updateCourse();
+      stopSound();
+      $("custom").hidden = true;
+      $("result").hidden = $("replay").hidden = true;
+      let [a, b, c] = custom
+        ? [custom, "Your sentence"]
+        : group()[pos].split("|");
+      $("cue").hidden = !c;
+      $("cue").textContent = c || "";
+      $("target").textContent = a;
+      $("meaning").textContent = b;
+      $("counter").textContent = custom
+        ? "Custom practice"
+        : "Sentence " + (pos + 1) + " / " + group().length;
+      let hard = !!current?.seconds,
+        full = !!current?.times;
+      $("target").className = full
+        ? "long full"
+        : hard || a.length > 95
+          ? "long"
+          : "";
+      $("target").scrollTop = 0;
+      $("round").hidden = !hard;
+      $("round").replaceChildren();
+      if (hard) {
+        let rows = course[i].rows;
+        rows.forEach((r, k) => {
+          let btn = document.createElement("button");
+          btn.textContent = r.times ? "Full passage" : "Part " + (k + 1);
+          btn.onclick = () => jump(i, k);
+          btn.className = k === pos ? "active" : "";
+          $("round").append(btn);
+        });
+        $("counter").textContent =
+          a.split(/\s+/).length +
+          " words · " +
+          Math.round(current.seconds) +
+          "s at 1×";
+        if (full) {
+          $("target").replaceChildren();
+          rows.slice(0, -1).forEach((r, k) => {
+            let sp = document.createElement("span");
+            sp.textContent = (k ? " " : "") + r.de;
+            $("target").append(sp);
+          });
+        }
+      }
+      idle();
+      draw();
+    }
+    function draw(data) {
+      let c = $("wave").getContext("2d");
+      c.clearRect(0, 0, 1400, 140);
+      for (let i = 0; i < 140; i++) {
+        let h = data
+          ? Math.min(126, 5 + Math.abs(data[i * 7] - 128) * 4)
+          : 4 +
+            Math.pow(Math.sin(i * 0.107), 2) *
+              (14 + 38 * Math.sin(i * 9.73) ** 2) *
+              Math.sin((i * Math.PI) / 140);
+        c.fillStyle = data ? "#cbf79c" : "#649b83";
+        c.beginPath();
+        c.roundRect(i * 10, 70 - h / 2, 5, h, 3);
+        c.fill();
+      }
+    }
+    function move(step) {
+      if (current && (pos + step < 0 || pos + step >= group().length)) {
+        let i = current.i;
+        i = (i + step + course.length) % course.length;
+        return jump(i, step > 0 ? 0 : course[i].rows.length - 1);
+      }
+      pos = (pos + group().length + step) % group().length;
+      show();
+    }
+    $("back").onclick = () => move(-1);
+    $("next").onclick = () => move(1);
+    $("lesson").onchange = () => {
+      pos = 0;
+      show();
+    };
+    $("delay").onchange = idle;
+    $("write").onclick = () => {
+      $("custom").hidden = !$("custom").hidden;
+      $("line").focus();
+    };
+    $("custom").onsubmit = (e) => {
+      e.preventDefault();
+      if (!busy && $("line").value.trim()) show($("line").value.trim());
+    };
+    async function post(path, body) {
+      let r = await fetch("/" + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target: text(),
+          clip: current?.clip,
+          place: current ? [current.i, pos] : null,
+          ...body,
+        }),
+      });
+      if (!r.ok) throw Error((await r.json()).error);
+      return path == "voice" ? r.arrayBuffer() : r.json();
+    }
+    let highlightFrame;
+    function stopSound() {
+      cancelAnimationFrame(highlightFrame);
+      if (source) {
+        source.onended = null;
+        source.stop();
+        source = null;
+      }
+      $("listen").textContent = "▶ Listen";
+      $("target")
+        .querySelectorAll("span")
+        .forEach((el) => (el.className = ""));
+    }
+    function beginSound(buf, model, period) {
+      source = ctx.createBufferSource();
+      source.buffer = buf;
+      source.connect(ctx.destination);
+      let t0 = ctx.currentTime;
+      source.start();
+      source.onended = stopSound;
+      if (model && rec?.state !== "recording")
+        $("listen").textContent = "■ Stop";
+      if (!model || !current?.times) return;
+      let previous = -1;
+      function sync() {
+        let t =
+          (((ctx.currentTime - t0) % (period + 0.5)) / period) *
+          current.seconds;
+        let k = current.times.filter((x) => x <= t).length - 1;
+        if (k !== previous) {
+          previous = k;
+          let target = $("target");
+          Array.from(target.children).forEach((sp, i) => {
+            sp.className = k === i ? "on" : "off";
+            if (k === i)
+              target.scrollTop =
+                sp.getBoundingClientRect().top -
+                target.getBoundingClientRect().top +
+                target.scrollTop -
+                10;
+          });
+        }
+        highlightFrame = requestAnimationFrame(sync);
+      }
+      sync();
+    }
+    async function modelAudio() {
+      let x = new Int16Array(await post("voice", { speed: +$("speed").value })),
+        buf = ctx.createBuffer(1, x.length, 16000);
+      buf.copyToChannel(
+        Float32Array.from(x, (i) => i / 32768),
+        0,
+      );
+      return buf;
+    }
+    async function context() {
+      ctx ??= new AudioContext();
+      await ctx.resume();
+    }
+    async function play(mine) {
+      disable(true);
+      stopSound();
+      try {
+        await context();
+        let buf;
+        if (mine) buf = await ctx.decodeAudioData(await take.arrayBuffer());
+        else buf = await modelAudio();
+        let period = buf.duration;
+        if (!mine && +$("loops").value > 1) {
+          let n = +$("loops").value,
+            step = buf.length + 8000,
+            repeated = ctx.createBuffer(1, step * n - 8000, 16000);
+          for (let i = 0; i < n; i++)
+            repeated.copyToChannel(buf.getChannelData(0), 0, i * step);
+          buf = repeated;
+        }
+        beginSound(buf, !mine, period);
+        idle();
+      } catch (e) {
+        msg(e.message);
+      } finally {
+        disable(false);
+      }
+    }
+    $("listen").onclick = () => (source ? stopSound() : play(false));
+    $("replay").onclick = () => play(true);
+    function release() {
+      cancelAnimationFrame(frame);
+      stream?.getTracks().forEach((t) => t.stop());
+      draw();
+      $("record").classList.remove("live");
+      $("action").textContent = "Record yourself";
+    }
+    $("shadow").onclick = () => start(true);
+    async function start(shadow = false) {
+      stopSound();
+      disable(true);
+      msg("Waiting for microphone access…");
+      try {
+        await context();
+        let backing = shadow ? await modelAudio() : null;
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        an = ctx.createAnalyser();
+        an.fftSize = 1024;
+        ctx.createMediaStreamSource(stream).connect(an);
+        rec = new MediaRecorder(stream);
+        const chunks = [];
+        rec.ondataavailable = (e) => chunks.push(e.data);
+        rec.onstop = async () => {
+          stopSound();
+          release();
+          disable(true);
+          msg("Listening back on your Mac…");
+          take = new Blob(chunks, { type: rec.mimeType });
+          $("replay").hidden = false;
+          try {
+            let reader = new FileReader();
+            let audio = await new Promise((ok, no) => {
+              reader.onload = () => ok(reader.result.split(",")[1]);
+              reader.onerror = no;
+              reader.readAsDataURL(take);
+            });
+            last = await post("analyze", { audio });
+            report(last);
+            msg("Try again or move to the next sentence.");
+          } catch (e) {
+            msg(e.message);
+          } finally {
+            disable(false);
+          }
+        };
+        rec.start();
+        if (backing) beginSound(backing, true, backing.duration);
+        $("result").hidden = $("replay").hidden = true;
+        disable(true, true);
+        $("record").classList.add("live");
+        $("action").textContent = "Stop & check";
+        let begin = performance.now(),
+          loud = 0,
+          count = 0,
+          delay = shadow ? 0 : +$("delay").value;
+        function tick() {
+          let data = new Uint8Array(1024);
+          an.getByteTimeDomainData(data);
+          draw(data);
+          let now = performance.now(),
+            sec = Math.floor((now - begin) / 1000);
+          if (
+            Math.sqrt(data.reduce((s, x) => s + (x - 128) ** 2, 0) / 1024) > 2.4
+          ) {
+            if (++count > 4) loud = now;
+          }
+          msg(
+            "Recording · " +
+              sec +
+              "s / 180s  ·  " +
+              (delay
+                ? loud
+                  ? "Quiet countdown resets when you speak"
+                  : "Waiting for speech"
+                : shadow
+                  ? source
+                    ? "Follow the speaker · press Stop when finished"
+                    : "Finish at your own pace · press Stop"
+                  : "Pauses are fine"),
+          );
+          if (sec >= 180 || (delay && loud && now - loud > delay * 1000))
+            return finish();
+          frame = requestAnimationFrame(tick);
+        }
+        tick();
+      } catch (e) {
+        release();
+        disable(false);
+        msg(
+          "Microphone unavailable. Allow microphone access for this page and try again.",
+        );
+      }
+    }
+    function finish() {
+      stopSound();
+      cancelAnimationFrame(frame);
+      disable(true);
+      rec.stop();
+    }
+    $("record").onclick = () =>
+      rec?.state == "recording" ? finish() : start();
+    function report(r) {
+      if (r.saved) restore(r.saved);
+      else $("saved").textContent = "Attempt could not be saved";
+      if ($("scriptText").hidden) $("hideText").click();
+      $("result").hidden = false;
+      $("tip").textContent = "";
+      $("heard").textContent = r.heard || "No words detected";
+      for (let k of ["ref", "actual"]) $(k).textContent = r[k] || "—";
+      const words = (s) =>
+        s
+          .toLowerCase()
+          .replace(/naja/g, "na ja")
+          .replace(/2010/g, "zweitausendzehn")
+          .replace(/2,80 euro/g, "zwei euro achtzig")
+          .match(/[\p{L}\p{N}]+/gu) || [];
+      let a = words(text()),
+        b = words(r.heard),
+        diff = $("diff");
+      diff.replaceChildren();
+      let d = Array.from({ length: a.length + 1 }, () =>
+        Array(b.length + 1).fill(0),
+      );
+      for (let i = a.length - 1; i >= 0; i--)
+        for (let j = b.length - 1; j >= 0; j--)
+          d[i][j] =
+            a[i] == b[j]
+              ? 1 + d[i + 1][j + 1]
+              : Math.max(d[i + 1][j], d[i][j + 1]);
+      let missed = [],
+        i = 0,
+        j = 0;
+      while (i < a.length) {
+        if (a[i] == b[j]) {
+          i++;
+          j++;
+        } else if (j >= b.length || d[i + 1][j] >= d[i][j + 1])
+          missed.push(a[i++]);
+        else j++;
+      }
+      $("match").textContent =
+        d[0][0] + " / " + a.length + " target words in order";
+      if (missed.length) {
+        diff.append("Listen again for ");
+        for (let w of missed) {
+          let m = document.createElement("mark");
+          m.textContent = w;
+          diff.append(m, " ");
+        }
+      }
+      $("coach").hidden = !r.ref;
+      $("focus").textContent = !r.ref
+        ? "Optional phoneme model not installed. Use playback and word comparison."
+        : r.changes.length
+          ? "Compare these possible differences (voice → you)  " +
+            r.changes
+              .slice(0, 3)
+              .map(([a, b]) => "/" + a + "/ → /" + b + "/")
+              .join("   ·   ")
+          : "Play both recordings and compare the vowel lengths and rhythm.";
+    }
+    $("coach").onclick = async () => {
+      disable(true);
+      $("tip").textContent = "Preparing a local practice tip…";
+      try {
+        $("tip").textContent = (await post("coach", last)).tip;
+      } catch (e) {
+        $("tip").textContent = e.message;
+      } finally {
+        disable(false);
+      }
+    };
+    function historyView() {
+      $("history").textContent = "Practice history · " + logs.length;
+      $("recent").replaceChildren();
+      let tally = {};
+      for (let [a, b, date, c] of logs) {
+        let div = document.createElement("div"),
+          btn = document.createElement("button");
+        btn.textContent = "Practise again";
+        btn.onclick = () => {
+          let idx = course.findIndex((g) => g.rows.some((r) => r.de === a));
+          if (idx < 0) show(a);
+          else
+            jump(
+              idx,
+              course[idx].rows.findIndex((r) => r.de === a),
+            );
+          scrollTo(0, 0);
+        };
+        div.append(
+          date,
+          document.createElement("br"),
+          a,
+          document.createElement("br"),
+          "Heard “" + b + "” ",
+          btn,
+        );
+        $("recent").append(div);
+        for (let p of new Set(c.map((x) => x.join(" → "))))
+          tally[p] = (tally[p] || 0) + 1;
+      }
+      let freq = Object.entries(tally)
+        .filter((x) => x[1] > 1)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3);
+      if (freq.length)
+        $("recent").prepend(
+          "Recurring sound estimates · " +
+            freq.map(([p, n]) => p + " (" + n + ")").join(" · "),
+        );
+    }
+    $("clear").onclick = async () => {
+      if (
+        confirm(
+          "Clear text history on this Mac? Your lesson progress will stay.",
+        )
+      ) {
+        try {
+          restore(await persist({ action: "clear" }));
+        } catch {
+          $("saved").textContent = "Could not clear history";
+        }
+      }
+    };
+    async function init() {
+      historyView();
+      disable(true);
+      try {
+        course = await (await fetch("/course.json")).json();
+        let opt = document.createElement("optgroup");
+        opt.label = "German practice";
+        $("lesson").append(opt);
+        course.forEach((g, i) => {
+          sets.push(g.rows.map((x) => [x.de, x.en, x.cue].join("|")));
+          opt.append(new Option("" + g.name));
+          let btn = document.createElement("button");
+          btn.onclick = () => jump(i);
+          $("parts").append(btn);
+        });
+        let state = await persist({ action: "load" });
+        restore(state);
+        for (let k of ["speed", "loops", "delay"])
+          if (state.prefs[k]) $(k).value = state.prefs[k];
+        let [i, k] = state.prefs.last || [0, 0];
+        if (!course[i]?.rows[k]) {
+          i = 0;
+          k = 0;
+        }
+        jump(i, k);
+        ready = true;
+      } catch (e) {
+        $("saved").textContent = "Progress unavailable · restart Sprechzeit";
+        msg("Restart Sprechzeit to load your saved lesson.");
+        console.error(e);
+      } finally {
+        disable(!ready);
+      }
+    }
+    init();
+  </script>
+</html>
