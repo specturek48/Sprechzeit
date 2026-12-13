@@ -1,6 +1,6 @@
 # Sprechzeit
 
-Practise spoken German on a Mac. Record a B1 presentation, reply to a scripted conversation partner, or shadow a sentence. Review the German transcript before requesting an estimate, then try the suggested improvement out loud.
+Practise spoken German on a Mac. Record a B1 presentation, reply to a local AI conversation partner, or shadow a sentence. Review the German transcript before requesting an estimate, then try the suggested improvement out loud.
 
 This is an independent practice tool. It is not endorsed by an examination provider. No examiner calibration study has been performed.
 
@@ -9,11 +9,15 @@ This is an independent practice tool. It is not endorsed by an examination provi
 Tested on Apple Silicon with Python 3.14 and Chrome. Use Python 3.11 or newer. Install the German system voice Anna if it is missing. The first setup needs internet access and several GB of space. No paid API key is required.
 
 1. With Homebrew installed, run `brew install python ffmpeg whisper-cpp ollama`.
-2. Run `ollama serve` in another terminal if Ollama is not running. Run `ollama pull gemma3:4b`. The app starts its own loopback-only Ollama process when grading.
+2. Run `ollama serve` in another terminal if Ollama is not running. Run `ollama pull gemma3:4b`. The app starts its own loopback-only Ollama process when grading or generating questions.
 3. In this directory run `./setup.sh`. This creates a virtual environment and verifies the downloaded [Whisper Turbo Q5 model](https://huggingface.co/ggerganov/whisper.cpp).
 4. Run `.venv/bin/python server.py --exam`. Open [B1 speaking](http://127.0.0.1:17639/sprechen) or [shadowing](http://127.0.0.1:17639/). Allow microphone access or import an audio file. Press Control-C in the terminal to stop.
 
 The app uses local models after setup. If another copy is running, choose unused ports with `SPRECH_PORT=18700 SPRECH_LLM_PORT=18701 .venv/bin/python server.py --exam`.
+
+## Adaptive speaking practice
+
+Select a dialogue and click **Start conversation**. Gemma receives the topic and conversation so far for each new question. Correct a misheard reply and click **Generate follow-up** to replace the pending question. Planning has five turns and discussion has four. After a presentation, an optional practice question is outside the task score.
 
 ## Practice scoring
 
@@ -25,7 +29,9 @@ The app uses local models after setup. If another copy is running, choose unused
 
 In a presentation, cover the structure, personal experience, home country, advantages and disadvantages with your opinion, and a closing. In dialogue mode record only your own replies. Give at least two replies and 25 words overall. These are app minimums. Use files below 16 MB and seven minutes. The microphone stops after 6½ minutes.
 
-Whisper can normalize mistakes. Correct only recognition errors. Gemma proposes bands and feedback using the transcript. Python converts those bands to points. Quoted evidence is checked against the transcript, but judgments can still be wrong. Timing and pause counts are descriptive. A scripted exchange gives limited evidence about real interaction. An optional telc pronunciation mark must come from someone listening to the audio. It is not included in the saved AI subtotal.
+Grammar is assessed in a separate call using only your answers. Common hesitation sounds, immediate restarts and some explicit repairs are filtered before grading. Review **German used for grading** to check what changed. The filter can miss repairs or remove intentional repetitions. The original transcript and speech events remain available. **Regrade transcript** in rating history creates a new estimate within the 20-entry history. The model picks a practice focus with a reviewed example.
+
+Whisper can normalize mistakes. Correct only recognition errors. Gemma proposes bands and feedback using the transcript. Python converts those bands to points. Quoted evidence is checked against the transcript, but judgments can still be wrong. Timing and pause counts are descriptive. The model can misinterpret speech or overlook a decision. An optional telc pronunciation mark must come from someone listening to the audio. It is not included in the saved AI subtotal.
 
 This does not simulate the entire exam. Goethe and ÖSD follow-up discussion and module-wide pronunciation, and telc introductions, are outside the current scope. Do not interpret one task as a pass or fail result.
 

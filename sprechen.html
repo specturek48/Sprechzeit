@@ -325,6 +325,7 @@
       <h2 id="title" lang="de"></h2>
       <div id="guide" lang="de"></div>
       <p id="prompt" lang="de"></p>
+      <button id="generate">Start conversation</button>
       <div class="row" id="actions">
         <button id="speak">▶ Partner</button><button id="mic">● Record</button
         ><label class="upload" id="filelabel"
@@ -393,8 +394,8 @@
       </p>
       <p>
         Local AI may miss errors or misjudge a reply. Speaking pace and long
-        pauses are estimates from audio, not pass thresholds. A scripted partner
-        cannot test every conversation skill. No certificate, pass prediction or
+        pauses are estimates from audio, not pass thresholds. The local partner
+        can misunderstand your answer. No certificate, pass prediction or
         overall CEFR level is issued.
       </p>
       <a
@@ -441,41 +442,7 @@
       ],
       discuss: ["Arbeiten im Homeoffice", "Einkaufen im Internet"],
     };
-    const prompts = [
-      [
-        "Wir wollen mit dem Deutschkurs ins Kino gehen. Welchen Film schlägst du vor und warum?",
-        "Ich habe erst ab sieben Uhr Zeit. Wann und wo treffen wir uns?",
-        "Wir könnten Sara mitnehmen. Wen möchtest du noch einladen?",
-        "Ich kann die Karten nicht online kaufen. Wie lösen wir das?",
-        "Sollen wir danach noch etwas essen? Was haben wir jetzt vereinbart?",
-      ],
-      [
-        "Unser Kurs endet bald. Wo und wann könnten wir feiern?",
-        "Ein Restaurant ist mir zu teuer. Welche Alternative hast du?",
-        "Wer bringt etwas zu essen und zu trinken mit?",
-        "Ich kann die Musik organisieren. Was übernimmst du?",
-        "Wie laden wir alle ein? Fassen wir unseren Plan kurz zusammen.",
-      ],
-      [
-        "Wohin wollen wir am Wochenende fahren?",
-        "Ich würde lieber mit dem Zug fahren. Wie siehst du das?",
-        "Ich kann am Sonntag nicht. Wann treffen wir uns?",
-        "Was nehmen wir mit und wie viel kostet das alles?",
-        "Was soll ich organisieren? Wiederholen wir kurz unseren Plan.",
-      ],
-      [
-        "Was meint die Person in deinem Text?",
-        "Ich arbeite lieber im Büro, weil mir zu Hause die Kollegen fehlen. Wie ist das bei dir?",
-        "Was ist für Familien besser? Warum?",
-        "Was möchtest du über meine Erfahrungen wissen?",
-      ],
-      [
-        "Erzähl mir bitte, was du gelesen hast.",
-        "Ich kaufe lieber im Geschäft ein, weil ich dort alles ausprobieren kann. Was meinst du?",
-        "Hast du schon einmal schlechte Erfahrungen gemacht?",
-        "Welche Frage hast du an mich?",
-      ],
-    ];
+    let prompts = [];
     const sources = [
       "Lea arbeitet zweimal pro Woche zu Hause. Sie spart sich den langen Arbeitsweg und kann in Ruhe schreiben. Für gemeinsame Projekte trifft sie ihr Team lieber im Büro.",
       "Nico bestellt seine Kleidung im Internet, weil er auf dem Land wohnt. Er findet die Auswahl gut, aber manchmal muss er mehrere Pakete zurückschicken.",
@@ -503,9 +470,62 @@
         ? $("custom").value.trim()
         : $("theme").value;
     function lines() {
-      return task() === "talk"
-        ? [""]
-        : prompts[idx() + (task() === "discuss" ? 3 : 0)];
+      return Array.from(
+        { length: task() === "talk" ? 1 : task() === "plan" ? 5 : 4 },
+        (_, i) => prompts[i] || "",
+      );
+    }
+    function currentTopic() {
+      return topic() + (task() === "discuss" ? " · " + sources[idx()] : "");
+    }
+    async function ask() {
+      stopAudio();
+      lock(true);
+      say("Your local partner is thinking…");
+      try {
+        const reply = await api("partner", {
+          task: task(),
+          topic: currentTopic(),
+          turns: turns.map(({ text, partner }) => ({ text, partner })),
+        });
+        prompts[turns.length] = reply.text;
+        render();
+      } catch (e) {
+        say(e.message + " Try again with the button above.", true);
+      } finally {
+        lock(false);
+      }
+    }
+    $("generate").onclick = ask;
+    function refreshPrompt() {
+      let talk = task() === "talk",
+        n = turns.length,
+        last = n === lines().length,
+        question = prompts[n];
+      $("prompt").textContent = question || "";
+      $("generate").hidden = talk ? !last : last;
+      $("generate").textContent = talk
+        ? "Ask about my presentation"
+        : n
+          ? "Generate follow-up"
+          : "Start conversation";
+      if (question) $("generate").hidden = true;
+      $("speak").hidden = !question;
+      let visible = !!question || (talk && !last);
+      $("actions").hidden = !visible;
+      $("actions").style.display = visible ? "flex" : "none";
+      $("mic").hidden = $("filelabel").hidden = last;
+      say(
+        last
+          ? question
+            ? "Extra practice question · answer aloud. Only the presentation is scored."
+            : "Review the transcript, then rate your attempt."
+          : talk
+            ? "Record your full presentation. Pauses are fine. Press Stop when finished."
+            : question
+              ? "Listen or read, then record your reply. The next question uses your answers."
+              : "Generate a question using the current transcript and topic.",
+      );
     }
     function options(id, values) {
       $(id).replaceChildren(
@@ -530,6 +550,7 @@
       themes();
     }
     function themes() {
+      prompts = [];
       options("theme", topics[task()]);
       render();
     }
@@ -881,19 +902,9 @@
           task() === "discuss"
             ? sources[idx()]
             : "Macht Vorschläge, reagiert aufeinander und einigt euch.";
-      $("prompt").textContent = lines()[n] || "";
-      $("speak").hidden = talk || last;
-      $("actions").hidden = last;
-      $("actions").style.display = last ? "none" : "flex";
+      refreshPrompt();
       $("review").hidden = !n;
       $("clock").textContent = "00:00";
-      say(
-        last
-          ? "Review the transcript, then rate your attempt."
-          : talk
-            ? "Record your full presentation. Pauses are fine. Press Stop when finished."
-            : "Use the scripted partner or read the prompt. Record only your own reply, then continue.",
-      );
       $("parts").replaceChildren();
       turns.forEach((t, i) => {
         let div = el("div", ""),
@@ -903,6 +914,7 @@
         div.append(h);
         retry.onclick = () => {
           if (i < n - 1 && !confirm("Also remove all later turns?")) return;
+          prompts.length = i + 1;
           turns.splice(i).forEach((t) => URL.revokeObjectURL(t.url));
           invalidate();
           render();
@@ -917,6 +929,8 @@
         edit.oninput = () => {
           t.text = edit.value;
           invalidate();
+          prompts.length = n;
+          refreshPrompt();
         };
         div.append(
           a,
@@ -967,7 +981,7 @@
       try {
         await context();
         let x = new Int16Array(
-            await api("voice", { target: lines()[turns.length], speed: 155 }),
+            await api("voice", { target: prompts[turns.length], speed: 155 }),
           ),
           buf = ctx.createBuffer(1, x.length, 16000);
         buf.copyToChannel(
@@ -1006,6 +1020,7 @@
         invalidate();
         render();
         saveTiming(t);
+        if (task() !== "talk" && turns.length < lines().length) await ask();
       } catch (e) {
         say(e.message + " You can record again.", true);
       } finally {
@@ -1075,6 +1090,7 @@
     };
     $("reset").onclick = () => {
       if (confirm("Start over? This releases the current audio.")) {
+        prompts = [];
         turns.splice(0).forEach((t) => URL.revokeObjectURL(t.url));
         invalidate();
         render();
@@ -1121,8 +1137,24 @@
         );
         row.append(head, el("p", x.why));
         if (x.quote) row.append(el("blockquote", "„" + x.quote + "“"));
+        if (x.revision) row.append(el("p", "Try „" + x.revision + "“"));
         box.append(row);
       }
+      if (r.assessed) {
+        let details = el("details", "");
+        details.append(
+          el("summary", "German used for grading"),
+          ...r.assessed.map((x) => el("p", x)),
+        );
+        box.append(
+          el(
+            "p",
+            "Grammar is assessed separately. Timing stays in the speech log. Common hesitation sounds and clear restarts are filtered. Check the wording below.",
+            "hint",
+          ),
+          details,
+        );
+      } else box.append(el("small", "Earlier grading method"));
       box.append(
         el("h2", "Next attempt"),
         el("p", r.next),
@@ -1157,6 +1189,74 @@
           "hint",
         ),
       );
+      if (archive) {
+        let again = el("button", "Regrade transcript"),
+          status = el("p", "");
+        box.append(again, status);
+        again.onclick = async () => {
+          stopAudio();
+          lock(true);
+          status.textContent = "Regrading locally…";
+          try {
+            const provider =
+              h.provider ||
+              (h.telc ? "telc" : h.name.includes("ÖSD") ? "osd" : "goethe");
+            const task =
+              h.task ||
+              (h.name.includes("Präsentation")
+                ? "talk"
+                : h.name.includes("Gemeinsam")
+                  ? "plan"
+                  : "discuss");
+            const source =
+              task === "discuss"
+                ? sources[topics.discuss.indexOf(h.topic)]
+                : null;
+            const result = await api("rate", {
+              provider,
+              task,
+              topic: h.topic + (source ? " · " + source : ""),
+              turns: h.turns.map(({ partner, text }) => ({ partner, text })),
+            });
+            const updated = {
+              ...h,
+              provider,
+              task,
+              result,
+              date: new Date().toLocaleString(),
+              previous: h.result.score,
+            };
+            const saved = history(),
+              index = saved.findIndex(
+                (x) => x.date === h.date && x.topic === h.topic,
+              );
+            if (saved.length >= 20)
+              saved.splice(
+                index === saved.length - 1
+                  ? saved.length - 2
+                  : saved.length - 1,
+                1,
+              );
+            localStorage.b1ratings = JSON.stringify([updated, ...saved]);
+            logs();
+            draw(updated, true);
+          } catch (e) {
+            status.textContent = e.message;
+          } finally {
+            lock(false);
+          }
+        };
+        if (h.previous != null)
+          box.append(
+            el(
+              "small",
+              "Saved regrade · previous score " +
+                h.previous +
+                " / " +
+                r.maximum,
+            ),
+          );
+      }
       if (archive)
         for (let t of h.turns)
           box.append(
@@ -1175,7 +1275,7 @@
         let data = {
           provider: $("provider").value,
           task: task(),
-          topic: topic() + (task() === "discuss" ? " · " + sources[idx()] : ""),
+          topic: currentTopic(),
           turns: turns.map(({ text, partner }) => ({ text, partner })),
         };
         let result = await api("rate", data),
@@ -1185,6 +1285,8 @@
           );
         let h = {
           result,
+          provider: data.provider,
+          task: data.task,
           turns: data.turns.map((t, i) => ({
             ...t,
             timing: turns[i].timing,
@@ -1246,7 +1348,10 @@
     };
     $("provider").onchange = exams;
     $("task").onchange = themes;
-    $("theme").onchange = render;
+    $("theme").onchange = () => {
+      prompts = [];
+      render();
+    };
     $("custom").oninput = () => ($("title").textContent = topic());
     window.addEventListener("beforeunload", (e) => {
       if (

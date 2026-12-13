@@ -301,6 +301,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(413)
         try:
             d = json.loads(self.rfile.read(n))
+            if self.path == "/partner":
+                from rater import partner
+
+                return self.reply(partner(d))
             if self.path == "/rate":
                 from rater import grade
 
