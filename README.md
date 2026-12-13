@@ -46,3 +46,9 @@ Run `python3 -m unittest -v` for offline rubric tests without a model. MIT cover
 Sprechzeit measures quiet intervals on the original timeline before trimming long silences for transcription. Pauses of at least 0.60 seconds are logged, and pauses of at least 2 seconds are highlighted. Leading and trailing silence are separate. Each partner reply has its own clock. Replay includes 1.6 seconds of context on each side while the audio is available. The separate log stores timing for 20 transcribed takes in the browser, including unrated takes. Saved ratings keep their own timing. Clear both histories to remove both copies.
 
 The detector uses 20 ms audio energy frames. Noise can hide pauses and quiet words can resemble silence. Repetitions and fillers come from the transcript and may be missed. These are practice signals without automatic point deductions.
+
+## Optional German verbatim mode
+
+After the base installation, run `./setup-verbatim.sh` (tested with Python 3.14 on Apple Silicon). This downloads [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), about 912 MB plus a separate Python environment. No weights are included. The local worker uses the original audio, German verbatim decoding and word alignment. It runs once per speaking take. Shadowing still uses Whisper.
+
+Click a word or possible speech event to replay it, or compare the Whisper reading before grading. The editable transcript defaults to Nano when available and falls back to Whisper otherwise. Simple text patterns flag fillers, immediately repeated phrases, visible cut-offs and possible corrections. They may miss or misclassify events. These labels do not impose point penalties. The speech log stores event types and times. Saved ratings also include the flagged phrases, but no audio.

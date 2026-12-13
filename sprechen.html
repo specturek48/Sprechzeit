@@ -360,14 +360,14 @@
     </section>
     <section id="report" hidden></section>
     <details>
-      <summary>Pause log · last 20 transcribed takes</summary>
+      <summary>Speech log · last 20 transcribed takes</summary>
       <p class="hint">
-        Saved automatically in this browser, even before grading. Times are
-        relative to each recording. Clearing this log does not clear saved
-        ratings.
+        Pause and speech event times are saved automatically in this browser,
+        even before grading. Times are relative to each recording. Clearing this
+        log does not clear saved ratings.
       </p>
       <div id="timingHistory"></div>
-      <button id="clearTiming">Clear pause log</button>
+      <button id="clearTiming">Clear speech log</button>
     </details>
     <details>
       <summary>My last 20 ratings · this browser</summary>
@@ -419,8 +419,9 @@
       >
     </details>
     <footer class="hint">
-      Whisper transcribes locally. Gemma 3 evaluates the transcript. No
-      recordings are uploaded to an external service.
+      Speech recognition runs locally. When installed, Cohere Nano preserves
+      speech details and Whisper offers a second reading. Gemma 3 evaluates the
+      transcript. No recordings are uploaded to an external service.
     </footer>
   </main>
   <script>
@@ -564,6 +565,79 @@
         span: m.end - m.start,
       };
     }
+    function speechDetail(t, audio) {
+      let box = el("div", "", "delivery"),
+        events = t.events || [];
+      box.append(el("b", t.engine || "Speech review"));
+      if (t.fallback)
+        box.append(
+          el(
+            "p",
+            "Verbatim model unavailable for this take. Showing Whisper only.",
+          ),
+        );
+      if (!t.words && !events.length) return box;
+      box.append(
+        el(
+          "p",
+          "Possible speech events · " +
+            events.length +
+            " · verify by ear. A repeated word or “nein” can be intentional.",
+          "hint",
+        ),
+      );
+      function link(label, start, end) {
+        let btn = el("button", label);
+        btn.onclick = async () => {
+          stopAudio();
+          audio.currentTime = Math.max(0, start - 0.8);
+          audio.ontimeupdate = () => {
+            if (audio.currentTime >= end + 0.85) {
+              audio.pause();
+              audio.ontimeupdate = null;
+            }
+          };
+          audio.onpause = () => {
+            audio.ontimeupdate = null;
+          };
+          try {
+            await audio.play();
+          } catch {
+            say("Seek to " + stamp(start) + " in the player.", true);
+          }
+        };
+        return btn;
+      }
+      for (let e of events) {
+        let row = el("div", "", "row");
+        row.append(
+          el("span", e.kind + " · " + e.phrase),
+          audio
+            ? link("▶ " + stamp(e.start), e.start, e.end)
+            : el("small", stamp(e.start)),
+        );
+        box.append(row);
+      }
+      if (audio && t.words) {
+        let d = el("details", "");
+        d.append(
+          el("summary", "Replay any word in context · approximate times"),
+        );
+        for (let [word, a, b] of t.words) {
+          let btn = link(word, a, b);
+          btn.title = stamp(a) + " – " + stamp(b);
+          d.append(btn, " ");
+        }
+        box.append(d);
+      }
+      if (t.comparison) {
+        let d = el("details", "");
+        d.append(el("summary", "Compare Whisper Turbo"), el("p", t.comparison));
+        box.append(d);
+      }
+      return box;
+    }
+
     function delivery(t, audio = null) {
       const panel = el("div", "", "delivery"),
         m = t.timing;
@@ -726,6 +800,11 @@
       if (!t.timing) return;
       let item = {
         timing: t.timing,
+        events: (t.events || []).map(({ kind, start, end }) => ({
+          kind,
+          start,
+          end,
+        })),
         date: new Date().toLocaleString(),
         task: task(),
         turn: turns.length,
@@ -757,6 +836,11 @@
           ),
           delivery(item),
         );
+        for (let e of item.events || [])
+          node.append(
+            el("small", stamp(e.start) + " · " + e.kind),
+            el("br", ""),
+          );
         $("timingHistory").append(node);
       }
     }
@@ -834,7 +918,16 @@
           t.text = edit.value;
           invalidate();
         };
-        div.append(a, delivery(t, a), edit);
+        div.append(
+          a,
+          delivery(t, a),
+          speechDetail(t, a),
+          el(
+            "small",
+            "Transcript used for grading · correct recognition errors only",
+          ),
+          edit,
+        );
         $("parts").append(div);
       });
       $("eligibility").textContent = talk
@@ -893,7 +986,7 @@
     };
     async function submit(file) {
       lock(true);
-      say("Transcribing locally…");
+      say("Transcribing locally and checking speech details…");
       try {
         if (!topic()) throw Error("Enter your topic first.");
         if (file.size > 16500000)
@@ -1066,7 +1159,12 @@
       );
       if (archive)
         for (let t of h.turns)
-          box.append(el("b", t.partner), el("p", t.text), delivery(t));
+          box.append(
+            el("b", t.partner),
+            el("p", t.text),
+            delivery(t),
+            speechDetail(t),
+          );
       box.scrollIntoView({ behavior: "smooth" });
     }
     $("grade").onclick = async () => {
@@ -1087,7 +1185,12 @@
           );
         let h = {
           result,
-          turns: data.turns.map((t, i) => ({ ...t, timing: turns[i].timing })),
+          turns: data.turns.map((t, i) => ({
+            ...t,
+            timing: turns[i].timing,
+            engine: turns[i].engine,
+            events: turns[i].events,
+          })),
           words,
           pace: Math.round(
             (60 * words) / turns.reduce((n, t) => n + t.seconds, 0),

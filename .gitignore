@@ -13,3 +13,7 @@
 !/setup.sh
 !/delivery.py
 !/test_delivery.py
+!/speech_detail.py
+!/verbatim_asr.py
+!/setup-verbatim.sh
+!/test_speech_detail.py

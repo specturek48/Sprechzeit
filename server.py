@@ -131,7 +131,7 @@ def reference(text, clip):
     return phones(voice(text, 155, clip))
 
 
-def transcribe(audio):
+def transcribe(audio, detailed=False):
     import numpy as np
 
     try:
@@ -188,10 +188,16 @@ def transcribe(audio):
         raise ValueError("No clear words detected. Please try again.")
     from delivery import timing
 
-    timing_data = timing(level, len(raw) / 32000)
-    return dict(
-        text=heard, seconds=round(len(raw) / 32000, 2), timing=timing_data
-    ), data
+    sample = dict(
+        text=heard,
+        seconds=round(len(raw) / 32000, 2),
+        timing=timing(level, len(raw) / 32000),
+    )
+    if detailed:
+        from speech_detail import enrich
+
+        enrich(raw, sample)
+    return sample, data
 
 
 def analyze(audio, text, clip):
@@ -301,7 +307,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(grade(d))
             if self.path == "/transcribe":
                 with lock:
-                    return self.reply(transcribe(base64.b64decode(d["audio"]))[0])
+                    return self.reply(
+                        transcribe(base64.b64decode(d["audio"]), detailed=True)[0]
+                    )
             if self.path == "/progress":
                 return self.reply(progress(d))
             text = d["target"].strip()
