@@ -11,3 +11,5 @@
 !/test_rater.py
 !/requirements.txt
 !/setup.sh
+!/delivery.py
+!/test_delivery.py

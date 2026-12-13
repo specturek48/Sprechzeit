@@ -40,3 +40,9 @@ The included course contains original examples. Add personal sentences through C
 Optional shadowing phoneme estimates require PyTorch and transformers 4.57.6 plus config.json, vocab.json and model.safetensors from [q1805 HuBERT German IPA v2](https://huggingface.co/q1805/hubert_large-german-IPA-v2) in an ipa folder. The optional model is CC BY-NC 4.0. It is not needed for exam practice. These estimates are noisy and do not determine the speaking score.
 
 Run `python3 -m unittest -v` for offline rubric tests without a model. MIT covers the project code. External models and tools retain their own licenses, including the [Gemma terms](https://ai.google.dev/gemma/terms).
+
+## Pause log
+
+Sprechzeit measures quiet intervals on the original timeline before trimming long silences for transcription. Pauses of at least 0.60 seconds are logged, and pauses of at least 2 seconds are highlighted. Leading and trailing silence are separate. Each partner reply has its own clock. Replay includes 1.6 seconds of context on each side while the audio is available. The separate log stores timing for 20 transcribed takes in the browser, including unrated takes. Saved ratings keep their own timing. Clear both histories to remove both copies.
+
+The detector uses 20 ms audio energy frames. Noise can hide pauses and quiet words can resemble silence. Repetitions and fillers come from the transcript and may be missed. These are practice signals without automatic point deductions.

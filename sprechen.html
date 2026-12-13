@@ -247,6 +247,52 @@
         font-size: 30px;
       }
     }
+    .delivery {
+      background: #f2f5eb;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .delivery p {
+      margin: 6px 0;
+    }
+    .delivery details,
+    #timingHistory details {
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    .delivery .row {
+      gap: 6px;
+      margin: 5px 0;
+      font-size: 14px;
+    }
+    .delivery button {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    .track {
+      position: relative;
+      height: 13px;
+      background: #d3d8d1;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .track span {
+      position: absolute;
+      height: 100%;
+      min-width: 1px;
+    }
+    .speaking {
+      background: #246858;
+    }
+    .short {
+      background: #eeb750;
+    }
+    .long {
+      background: #d95c36;
+    }
   </style>
   <main>
     <header>
@@ -300,6 +346,11 @@
         Correct transcription mistakes only. Leave your own grammar as spoken.
         Only your answers count.
       </p>
+      <p class="hint">
+        Quiet intervals inside speech · yellow from 0.60 s, orange from 2 s.
+        Grey edges are excluded. Room noise and soft speech can affect
+        estimates. Natural pauses do not subtract points.
+      </p>
       <div id="parts"></div>
       <div class="row">
         <button id="grade">Rate my speaking →</button
@@ -309,10 +360,20 @@
     </section>
     <section id="report" hidden></section>
     <details>
+      <summary>Pause log · last 20 transcribed takes</summary>
+      <p class="hint">
+        Saved automatically in this browser, even before grading. Times are
+        relative to each recording. Clearing this log does not clear saved
+        ratings.
+      </p>
+      <div id="timingHistory"></div>
+      <button id="clearTiming">Clear pause log</button>
+    </details>
+    <details>
       <summary>My last 20 ratings · this browser</summary>
       <div id="logs"></div>
       <p class="hint">
-        Only text and scores are kept. Audio is released when you leave or
+        Text, timing and scores are kept. Audio is released when you leave or
         restart.
       </p>
       <button id="clear">Clear rating history</button>
@@ -489,6 +550,228 @@
       for (let id of ["provider", "task", "theme", "custom"])
         $(id).disabled = on || turns.length > 0;
     }
+    const sec = (n) => n.toFixed(2) + " s";
+    function stamp(n) {
+      return Math.floor(n / 60) + ":" + (n % 60).toFixed(2).padStart(5, "0");
+    }
+    function metrics(t) {
+      const m = t.timing,
+        lengths = m.gaps.map(([a, b]) => +(b - a).toFixed(2));
+      return {
+        long: lengths.filter((n) => n >= 2).length,
+        quiet: lengths.reduce((a, b) => a + b, 0),
+        max: Math.max(0, ...lengths),
+        span: m.end - m.start,
+      };
+    }
+    function delivery(t, audio = null) {
+      const panel = el("div", "", "delivery"),
+        m = t.timing;
+      if (!m) {
+        panel.append(
+          el("small", "Detailed timing unavailable for this recording."),
+        );
+        return panel;
+      }
+      const stats = metrics(t),
+        labels = el("div", "", "row");
+      labels.append(
+        el("b", m.gaps.length + " internal pauses · " + stats.long + " ≥ 2 s"),
+        el(
+          "small",
+          sec(stats.quiet) + " total · " + sec(stats.max) + " longest",
+        ),
+      );
+      panel.append(labels);
+      const bar = el("div", "", "track");
+      function band(a, b, cl) {
+        let node = el("span", "", cl);
+        node.style.left = (100 * a) / m.seconds + "%";
+        node.style.width = (100 * (b - a)) / m.seconds + "%";
+        bar.append(node);
+      }
+      band(m.start, m.end, "speaking");
+      m.gaps.forEach(([a, b]) => band(a, b, b - a >= 1.999 ? "long" : "short"));
+      panel.append(
+        bar,
+        el(
+          "small",
+          "Before first words " +
+            sec(m.start) +
+            " · After last words " +
+            sec(Math.max(0, m.seconds - m.end)) +
+            " · Total " +
+            sec(m.seconds),
+        ),
+      );
+      if (m.gaps.length) {
+        let list = el("details", "");
+        list.open = m.gaps.length <= 5;
+        list.append(
+          el(
+            "summary",
+            audio ? "Replay pauses with context" : "Pause timestamps",
+          ),
+        );
+        for (let [a, b] of m.gaps) {
+          let row = el("div", "", "row"),
+            label = stamp(a) + " – " + stamp(b);
+          row.append(el("span", label), el("b", sec(b - a)));
+          if (audio) {
+            let btn = el("button", "▶ Replay");
+            btn.onclick = async () => {
+              stopAudio();
+              try {
+                audio.currentTime = Math.max(0, a - 1.6);
+                audio.ontimeupdate = () => {
+                  if (audio.currentTime >= b + 1.6) {
+                    audio.pause();
+                    audio.ontimeupdate = null;
+                  }
+                };
+                audio.onpause = () => {
+                  audio.ontimeupdate = null;
+                };
+                await audio.play();
+              } catch {
+                say("Use the audio player to seek to " + stamp(a), true);
+              }
+            };
+            row.append(btn);
+          }
+          list.append(row);
+        }
+        panel.append(list);
+      }
+      return panel;
+    }
+    function summary(h) {
+      let all = h.turns.filter((t) => t.timing);
+      if (!all.length) return null;
+      let stats = all.map(metrics),
+        total = (key) => stats.reduce((v, s) => v + s[key], 0);
+      let big = Math.max(...stats.map((s) => s.max)),
+        where = stats.findIndex((s) => s.max === big);
+      let t = all[where],
+        gap = t.timing.gaps.find(([a, b]) => Math.abs(b - a - big) < 0.001);
+      let box = el("div", "", "delivery");
+      box.append(
+        el(
+          "b",
+          "Delivery · " +
+            all.reduce((n, t) => n + t.timing.gaps.length, 0) +
+            " pauses, " +
+            total("long") +
+            " ≥ 2 s",
+        ),
+      );
+      box.append(
+        el(
+          "p",
+          sec(total("quiet")) +
+            " of internal quiet · " +
+            Math.round((total("quiet") * 100) / Math.max(0.01, total("span"))) +
+            "% of the time from first to last words.",
+        ),
+      );
+      if (gap)
+        box.append(
+          el(
+            "p",
+            "Longest pause · " +
+              (all.length > 1 ? "reply " + (where + 1) + " at " : "") +
+              stamp(gap[0]) +
+              " (" +
+              sec(big) +
+              "). " +
+              (big >= 2
+                ? "Listen to both sides. If you were searching for a word, try repeating that idea in a shorter sentence."
+                : "Brief pauses can be natural between phrases."),
+          ),
+        );
+      let words =
+        h.turns
+          .map((t) => t.text)
+          .join(" ")
+          .toLowerCase()
+          .match(/[\p{L}]+/gu) || [];
+      let fillers = words.filter((w) => /^(äh+|ähm+|hm+|öhm+)$/.test(w)),
+        repeat = words.filter((w, i) => w === words[i - 1]);
+      box.append(
+        el(
+          "small",
+          "Transcript clues · " +
+            fillers.length +
+            " possible fillers" +
+            (fillers.length
+              ? " (" + fillers.slice(0, 6).join(", ") + ")"
+              : "") +
+            " · " +
+            repeat.length +
+            " adjacent word repeats" +
+            (repeat.length ? " (" + repeat.slice(0, 6).join(", ") + ")" : "") +
+            ". Recognition may omit or duplicate words.",
+        ),
+      );
+      return box;
+    }
+    function recent() {
+      try {
+        return JSON.parse(localStorage.b1timing || "[]");
+      } catch {
+        return [];
+      }
+    }
+    function saveTiming(t) {
+      if (!t.timing) return;
+      let item = {
+        timing: t.timing,
+        date: new Date().toLocaleString(),
+        task: task(),
+        turn: turns.length,
+      };
+      try {
+        localStorage.b1timing = JSON.stringify(
+          [item, ...recent()].slice(0, 20),
+        );
+        timingHistory();
+      } catch {
+        say("Could not save pause history in this browser.", true);
+      }
+    }
+    function timingHistory() {
+      $("timingHistory").replaceChildren();
+      for (let item of recent()) {
+        let node = el("details", "");
+        node.append(
+          el(
+            "summary",
+            item.date +
+              " · " +
+              item.task +
+              " · turn " +
+              item.turn +
+              " · " +
+              item.timing.gaps.length +
+              " pauses",
+          ),
+          delivery(item),
+        );
+        $("timingHistory").append(node);
+      }
+    }
+    $("clearTiming").onclick = () => {
+      if (
+        confirm(
+          "Clear the separate timing log? Saved ratings keep their timing.",
+        )
+      ) {
+        localStorage.removeItem("b1timing");
+        timingHistory();
+      }
+    };
+    timingHistory();
+
     function render() {
       stopAudio();
       let talk = task() === "talk",
@@ -551,14 +834,7 @@
           t.text = edit.value;
           invalidate();
         };
-        div.append(
-          a,
-          edit,
-          el(
-            "small",
-            t.seconds + " s · " + t.pauses + " internal pauses of 2s or more",
-          ),
-        );
+        div.append(a, delivery(t, a), edit);
         $("parts").append(div);
       });
       $("eligibility").textContent = talk
@@ -636,6 +912,7 @@
         });
         invalidate();
         render();
+        saveTiming(t);
       } catch (e) {
         say(e.message + " You can record again.", true);
       } finally {
@@ -736,6 +1013,8 @@
             " words/min including pauses",
         ),
       );
+      let deliverySummary = summary(h);
+      if (deliverySummary) box.append(deliverySummary);
       if (h.incomplete)
         box.append(
           el("p", "Partial dialogue. Remaining prompts were not attempted."),
@@ -786,7 +1065,8 @@
         ),
       );
       if (archive)
-        for (let t of h.turns) box.append(el("b", t.partner), el("p", t.text));
+        for (let t of h.turns)
+          box.append(el("b", t.partner), el("p", t.text), delivery(t));
       box.scrollIntoView({ behavior: "smooth" });
     }
     $("grade").onclick = async () => {
@@ -807,7 +1087,7 @@
           );
         let h = {
           result,
-          turns: data.turns,
+          turns: data.turns.map((t, i) => ({ ...t, timing: turns[i].timing })),
           words,
           pace: Math.round(
             (60 * words) / turns.reduce((n, t) => n + t.seconds, 0),

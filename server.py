@@ -186,9 +186,11 @@ def transcribe(audio):
 
     if not re.search(r"[a-zA-ZäöüÄÖÜß]", heard):
         raise ValueError("No clear words detected. Please try again.")
-    gaps = np.diff(active) * 0.02
+    from delivery import timing
+
+    timing_data = timing(level, len(raw) / 32000)
     return dict(
-        text=heard, seconds=round(len(raw) / 32000, 1), pauses=int((gaps >= 2).sum())
+        text=heard, seconds=round(len(raw) / 32000, 2), timing=timing_data
     ), data
 
 
